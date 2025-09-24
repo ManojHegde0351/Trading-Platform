@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "target": "ES6",
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/admin/page.jsx", "app/admin/loading.jsx", "app/analytics/page.jsx", "app/analytics/loading.jsx", "components/trade-history.jsx", "components/trade-analytics.jsx", "components/stock-chart.jsx", "components/performance-chart.jsx", "components/portfolio-overview.jsx", "components/admin-stats.jsx", "components/ui/calendar.jsx", "components/ui/button.jsx", "components/ui/breadcrumb.jsx", "components/ui/badge.jsx", "components/ui/avatar.jsx", "components/ui/aspect-ratio.jsx", "components/ui/alert-dialog.jsx", "components/ui/alert.jsx", "components/ui/accordion.jsx", "components/user-management.jsx", "components/transaction-history.jsx", "components/wallet-card.jsx", "components/trading-panel.jsx", "components/market-overview.jsx", "components/theme-provider.jsx"],
+  "exclude": ["node_modules"]
+}

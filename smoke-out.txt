@@ -1,0 +1,17 @@
+Smoke test: target = http://localhost:4000
+
+1) Signup
+signup status: 200
+signup body: {"success":true,"user":{"id":"68d2dc2a1a31149dbbdcf1b7","email":"smoke+1758649385945@example.com","name":"Smoke Test","role":"user","balance":10000}}
+
+2) Login
+login status: 200
+login body: {"success":true,"user":{"id":"68d2dc2a1a31149dbbdcf1b7","email":"smoke+1758649385945@example.com","name":"Smoke Test","role":"user","balance":10000}}
+received set-cookie header: auth-token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGQyZGMyYTFhMzExNDlkYmJkY2YxYjciLCJlbWFpbCI6InNtb2tlKzE3NTg2NDkzODU5NDVAZXhhbXBsZS5jb20iLCJyb2xlIjoidXNlciIsImlhdCI6MTc1ODY0OTM4NiwiZXhwIjoxNzU4NzM1Nzg2fQ.Ks_BXS6nub3URY5B9UuN5X9402JdnV_PsA4gdsXyRlM; Max-Age=86400; Path=/; Expires=Wed, 24 Sep 2025 17:43:06 GMT; HttpOnly; SameSite=Lax
+parsed cookie header: auth-token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGQyZGMyYTFhMzExNDlkYmJkY2YxYjciLCJlbWFpbCI6InNtb2tlKzE3NTg2NDkzODU5NDVAZXhhbXBsZS5jb20iLCJyb2xlIjoidXNlciIsImlhdCI6MTc1ODY0OTM4NiwiZXhwIjoxNzU4NzM1Nzg2fQ.Ks_BXS6nub3URY5B9UuN5X9402JdnV_PsA4gdsXyRlM
+
+3) GET /api/auth/me
+/api/auth/me status: 200
+/api/auth/me body: {"_id":"68d2dc2a1a31149dbbdcf1b7","name":"Smoke Test","email":"smoke+1758649385945@example.com","balance":10000,"role":"user","createdAt":"2025-09-23T17:43:06.352Z","updatedAt":"2025-09-23T17:43:06.352Z"}
+
+Smoke test completed

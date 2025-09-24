@@ -1,0 +1,38 @@
+/* Advanced Tailwind/PostCSS directives for projects with Tailwind configured.
+  If you use Tailwind/PostCSS, rename or import this file instead of globals.css
+  so Tailwind-specific at-rules are processed by the build tool.
+
+  To enable Tailwind processing:
+  1. Ensure dependencies are installed (tailwindcss, postcss, autoprefixer).
+  2. Restart the Next dev server so PostCSS picks up `postcss.config.mjs`.
+  3. Import this file instead of `globals.css` in your layout if you want Tailwind
+    directives like `@apply`, `@theme`, and custom variants to be processed.
+*/
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Tailwind custom variant and theme utilities (only enable when Tailwind/PostCSS is configured) */
+/* NOTE: The following at-rules require Tailwind/PostCSS processing. Leave as-is when
+   PostCSS is configured; your editor may flag these as unknown otherwise. */
+
+/* stylelint-disable at-rule-no-unknown */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* theme token aliases (same as in globals.css) */
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+}
+/* stylelint-enable at-rule-no-unknown */
+
+/* Fallback for environments without Tailwind/PostCSS: provide equivalent base rules
+   so editors/builds that don't run PostCSS still have basic styling. These are
+   intentionally simple and won't conflict when Tailwind is active. */
+@layer base {
+  * { box-sizing: border-box; outline-color: var(--ring); }
+  body { background: var(--background); color: var(--foreground); }
+}
